@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>現代網頁排版與響應式網頁設計 (RWD) 終極圖解指南</title>
+    <style>
+        :root {
+            --primary: #2980b9;
+            --secondary: #16a085;
+            --accent: #e74c3c;
+            --bg-light: #f8fafc;
+            --text-main: #2c3e50;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', Helvetica, Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--text-main);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: #f1f5f9;
+        }
+        
+        .paper {
+            background-color: #ffffff;
+            padding: 50px 60px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        h1 {
+            color: #1a3a5f;
+            font-size: 32pt;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14pt;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        h2 {
+            color: var(--primary);
+            font-size: 20pt;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background-color: var(--primary);
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            font-size: 16pt;
+            margin-top: 35px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 10px;
+        }
+        
+        p, li { font-size: 11.5pt; text-align: justify; color: #334155; }
+        ul, ol { padding-left: 25px; }
+        li { margin-bottom: 10px; }
+        
+        /* Code Styles */
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 11pt;
+            line-height: 1.6;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .code-comment { color: #94a3b8; font-style: italic; }
+        .code-selector { color: #7dd3fc; }
+        .code-property { color: #c084fc; }
+        .code-value { color: #fde047; }
+        .code-keyword { color: #f472b6; }
+
+        /* Diagram Containers */
+        .visual-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .visual-title {
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-size: 14pt;
+        }
+        .visual-desc {
+            text-align: center;
+            font-size: 10pt;
+            color: var(--text-muted);
+            margin-top: 15px;
+        }
+
+        /* Flexbox CSS Diagrams */
+        .flex-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .flex-demo-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .flex-demo-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 11pt;
+            color: var(--primary);
+            text-align: center;
+            font-family: monospace;
+        }
+        .flex-container {
+            display: flex;
+            background: #e2e8f0;
+            border-radius: 4px;
+            padding: 10px;
+            height: 60px;
+        }
+        .flex-item {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="paper">
+        <h1>現代網頁排版與 RWD 技術全攻略</h1>
+        <div class="subtitle">深度圖解版：從斷點尺規、Flexbox 到 CSS Grid 二維架構</div>
+
+        <h2>第一章：響應式網頁設計 (RWD) 的靈魂 —— 斷點 (Breakpoints)</h2>
+        <p>響應式設計的核心在於「媒體查詢 (Media Queries)」，而媒體查詢的靈魂則是<strong>斷點 (Breakpoints)</strong>。斷點就像是網頁排版的「換檔時機」，當螢幕寬度跨越特定數值時，網頁會瞬間套用另一套排版邏輯。</p>
+
+        <div class="visual-box">
+            <div class="visual-title">📌 業界標準：螢幕斷點解析尺規圖</div>
+            <!-- SVG Breakpoints Ruler -->
+            <svg viewBox="0 0 800 200" style="width: 100%; height: auto; font-family: sans-serif;">
+                <!-- Base Ruler Line -->
+                <line x1="50" y1="100" x2="750" y2="100" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+                
+                <!-- Segments -->
+                <!-- Mobile (< 576px) -->
+                <line x1="50" y1="100" x2="250" y2="100" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+                <text x="150" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e40af">📱 手機 (Mobile)</text>
+                <text x="150" y="140" text-anchor="middle" font-size="14" fill="#64748b">&lt; 576px</text>
+                
+                <!-- Tablet (576px - 992px) -->
+                <line x1="250" y1="100" x2="500" y2="100" stroke="#10b981" stroke-width="8"/>
+                <text x="375" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#065f46">💻 平板 (Tablet)</text>
+                <text x="375" y="140" text-anchor="middle" font-size="14" fill="#64748b">576px - 992px</text>
+
+                <!-- Desktop (> 992px) -->
+                <line x1="500" y1="100" x2="750" y2="100" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round"/>
+                <text x="625" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#4c1d95">🖥️ 電腦 (Desktop)</text>
+                <text x="625" y="140" text-anchor="middle" font-size="14" fill="#64748b">&gt; 992px (或 1200px)</text>
+
+                <!-- Markers (Dots) -->
+                <circle cx="250" cy="100" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                <text x="250" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">斷點 576px</text>
+                
+                <circle cx="500" cy="100" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                <text x="500" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">斷點 992px</text>
+            </svg>
+            <div class="visual-desc">主流 CSS 框架（如 Bootstrap / Tailwind）最常使用的安全斷點劃分</div>
+        </div>
+
+        <p>在程式碼實作上，我們通常會採用 <strong>Mobile First (行動優先)</strong> 的寫法。預設載入手機版樣式，再使用 <code>min-width</code> 進行漸進式增強：</p>
+
+<pre><code><span class="code-comment">/* 1. 預設樣式 (手機版，無需 Media Query) */</span>
+<span class="code-selector">.layout-container</span> {
+  <span class="code-property">display</span>: <span class="code-value">flex</span>;
+  <span class="code-property">flex-direction</span>: <span class="code-value">column</span>; <span class="code-comment">/* 手機版直向排列 */</span>
+}
+
+<span class="code-comment">/* 2. 平板斷點 */</span>
+<span class="code-keyword">@media</span> (<span class="code-property">min-width</span>: <span class="code-value">576px</span>) {
+  <span class="code-selector">.layout-container</span> {
+    <span class="code-property">flex-direction</span>: <span class="code-value">row</span>; <span class="code-comment">/* 平板以上改為橫向排列 */</span>
+  }
+}</code></pre>
+
+        <h2>第二章：RWD vs AWD 縮放行為差異</h2>
+        <p>雖然 RWD（響應式）與 AWD（自適應）都是為了解決多螢幕尺寸的問題，但它們處理版面變化的邏輯完全不同。RWD 像流體，而 AWD 像階梯。</p>
+
+        <div class="visual-box">
+            <div class="visual-title">📈 網頁寬度 vs. 內容寬度曲線比較圖</div>
+            <!-- SVG RWD vs AWD Chart -->
+            <svg viewBox="0 0 800 350" style="width: 100%; height: auto; font-family: sans-serif;">
+                <!-- Grid Lines -->
+                <line x1="100" y1="300" x2="750" y2="300" stroke="#94a3b8" stroke-width="2"/> <!-- X Axis -->
+                <line x1="100" y1="50" x2="100" y2="300" stroke="#94a3b8" stroke-width="2"/> <!-- Y Axis -->
+                
+                <text x="425" y="340" text-anchor="middle" font-size="14" fill="#475569">瀏覽器視窗寬度 (Viewport Width)</text>
+                <text x="60" y="175" text-anchor="middle" font-size="14" fill="#475569" transform="rotate(-90, 60, 175)">網頁內容寬度</text>
+
+                <!-- Breakpoint Lines (Vertical dashed) -->
+                <line x1="300" y1="50" x2="300" y2="300" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+                <text x="300" y="40" text-anchor="middle" font-size="12" fill="#64748b">斷點 A</text>
+                
+                <line x1="550" y1="50" x2="550" y2="300" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5"/>
+                <text x="550" y="40" text-anchor="middle" font-size="12" fill="#64748b">斷點 B</text>
+
+                <!-- RWD Line (Fluid, continuous) -->
+                <polyline points="100,280 300,200 550,100 750,50" fill="none" stroke="#3b82f6" stroke-width="4"/>
+                <circle cx="200" cy="240" r="4" fill="#3b82f6"/>
+                <circle cx="425" cy="150" r="4" fill="#3b82f6"/>
+                <circle cx="650" cy="75" r="4" fill="#3b82f6"/>
+                <text x="760" y="55" text-anchor="start" font-size="14" font-weight="bold" fill="#3b82f6">RWD (流體縮放)</text>
+
+                <!-- AWD Line (Stepped, static) -->
+                <polyline points="100,280 295,280 300,200 545,200 550,100 750,100" fill="none" stroke="#f59e0b" stroke-width="4"/>
+                <text x="760" y="105" text-anchor="start" font-size="14" font-weight="bold" fill="#f59e0b">AWD (階梯切換)</text>
+
+                <!-- Legend Annotation -->
+                <rect x="120" y="60" width="180" height="70" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+                <text x="130" y="85" font-size="12" fill="#334155">• RWD: 寬度以 % 計算，時刻都在改變</text>
+                <text x="130" y="110" font-size="12" fill="#334155">• AWD: 寬度為固定 px，直到斷點才跳躍</text>
+            </svg>
+        </div>
+
+        <h2>第三章：微觀排版利器 —— Flexbox 一維佈局圖解</h2>
+        <p>Flexbox (彈性盒子) 是處理單向（橫向或直向）佈局的最強工具。理解 Flexbox 的關鍵在於掌握 <strong>主軸 (Main Axis)</strong> 上的對齊屬性 <code>justify-content</code>。</p>
+
+        <div class="visual-box">
+            <div class="visual-title">🧩 justify-content 對齊行為視覺化小抄</div>
+            <div class="flex-diagram-grid">
+                <!-- Demo 1 -->
+                <div class="flex-demo-card">
+                    <h4>flex-start (預設)</h4>
+                    <div class="flex-container" style="justify-content: flex-start;">
+                        <div class="flex-item" style="margin-right:5px;">1</div>
+                        <div class="flex-item" style="margin-right:5px;">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p style="font-size:10pt; color:#64748b; margin-top:8px;">元素緊靠主軸起點排列。</p>
+                </div>
+                <!-- Demo 2 -->
+                <div class="flex-demo-card">
+                    <h4>center</h4>
+                    <div class="flex-container" style="justify-content: center;">
+                        <div class="flex-item" style="margin-right:5px;">1</div>
+                        <div class="flex-item" style="margin-right:5px;">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p style="font-size:10pt; color:#64748b; margin-top:8px;">元素集中在容器正中央。</p>
+                </div>
+                <!-- Demo 3 -->
+                <div class="flex-demo-card">
+                    <h4>space-between</h4>
+                    <div class="flex-container" style="justify-content: space-between;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p style="font-size:10pt; color:#64748b; margin-top:8px;">首尾貼齊邊緣，中間元素平分剩餘空間 (常做導覽列)。</p>
+                </div>
+                <!-- Demo 4 -->
+                <div class="flex-demo-card">
+                    <h4>space-around</h4>
+                    <div class="flex-container" style="justify-content: space-around;">
+                        <div class="flex-item">1</div>
+                        <div class="flex-item">2</div>
+                        <div class="flex-item">3</div>
+                    </div>
+                    <p style="font-size:10pt; color:#64748b; margin-top:8px;">每個元素兩側擁有相等的空間。</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>第四章：巨觀排版霸主 —— CSS Grid 二維網格解剖</h2>
+        <p>CSS Grid 讓你能在 X 軸和 Y 軸同時進行佈局。它最核心的概念是<strong>網格線 (Grid Lines)</strong> 與<strong>軌道 (Tracks)</strong>。你可以精準定義元素要從哪條線開始，到哪條線結束。</p>
+
+        <div class="visual-box">
+            <div class="visual-title">📐 CSS Grid 網格線與跨欄 (Spanning) 解剖圖</div>
+            <!-- SVG Grid Anatomy -->
+            <svg viewBox="0 0 800 400" style="width: 100%; height: auto; font-family: sans-serif; background: #ffffff; border-radius: 8px;">
+                <!-- Column Lines -->
+                <line x1="150" y1="50" x2="150" y2="350" stroke="#f43f5e" stroke-width="2" stroke-dasharray="8,4"/>
+                <line x1="350" y1="50" x2="350" y2="350" stroke="#f43f5e" stroke-width="2" stroke-dasharray="8,4"/>
+                <line x1="550" y1="50" x2="550" y2="350" stroke="#f43f5e" stroke-width="2" stroke-dasharray="8,4"/>
+                <line x1="750" y1="50" x2="750" y2="350" stroke="#f43f5e" stroke-width="2" stroke-dasharray="8,4"/>
+                
+                <!-- Column Line Numbers -->
+                <rect x="135" y="20" width="30" height="20" rx="4" fill="#f43f5e"/> <text x="150" y="34" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">線 1</text>
+                <rect x="335" y="20" width="30" height="20" rx="4" fill="#f43f5e"/> <text x="350" y="34" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">線 2</text>
+                <rect x="535" y="20" width="30" height="20" rx="4" fill="#f43f5e"/> <text x="550" y="34" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">線 3</text>
+                <rect x="735" y="20" width="30" height="20" rx="4" fill="#f43f5e"/> <text x="750" y="34" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">線 4</text>
+
+                <!-- Row Lines -->
+                <line x1="50" y1="100" x2="780" y2="100" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="8,4"/>
+                <line x1="50" y1="200" x2="780" y2="200" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="8,4"/>
+                <line x1="50" y1="300" x2="780" y2="300" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="8,4"/>
+
+                <!-- Row Line Numbers -->
+                <rect x="10" y="90" width="35" height="20" rx="4" fill="#0ea5e9"/> <text x="27" y="104" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">列 1</text>
+                <rect x="10" y="190" width="35" height="20" rx="4" fill="#0ea5e9"/> <text x="27" y="204" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">列 2</text>
+                <rect x="10" y="290" width="35" height="20" rx="4" fill="#0ea5e9"/> <text x="27" y="304" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">列 3</text>
+
+                <!-- Grid Items -->
+                <!-- Item 1 (Spans col 1 to 3, row 1 to 2) -->
+                <rect x="160" y="110" width="380" height="80" rx="6" fill="#10b981" fill-opacity="0.8" stroke="#059669" stroke-width="2"/>
+                <text x="350" y="150" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Header 區塊</text>
+                <text x="350" y="175" text-anchor="middle" font-size="12" fill="#ecfdf5" font-family="monospace">grid-column: 1 / 3;</text>
+                
+                <!-- Item 2 (Col 3 to 4, row 1 to 3 - Sidebar) -->
+                <rect x="560" y="110" width="180" height="180" rx="6" fill="#f59e0b" fill-opacity="0.8" stroke="#d97706" stroke-width="2"/>
+                <text x="650" y="180" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Sidebar</text>
+                <text x="650" y="210" text-anchor="middle" font-size="12" fill="#fffbeb" font-family="monospace">grid-column: 3 / 4;<br/>grid-row: 1 / 3;</text>
+
+                <!-- Item 3 (Col 1 to 2, row 2 to 3) -->
+                <rect x="160" y="210" width="180" height="80" rx="6" fill="#6366f1" fill-opacity="0.8" stroke="#4f46e5" stroke-width="2"/>
+                <text x="250" y="255" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Main Content 1</text>
+
+                <!-- Item 4 (Col 2 to 3, row 2 to 3) -->
+                <rect x="360" y="210" width="180" height="80" rx="6" fill="#6366f1" fill-opacity="0.8" stroke="#4f46e5" stroke-width="2"/>
+                <text x="450" y="255" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Main Content 2</text>
+                
+                <!-- Gap Annotation -->
+                <path d="M 342 220 Q 350 200 358 220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="350" y="195" text-anchor="middle" font-size="12" fill="#475569" font-weight="bold">Gap (間隙)</text>
+            </svg>
+            <div class="visual-desc">透過 grid-column: 起點線 / 終點線，可以精準控制元素跨越的網格數量。</div>
+        </div>
+
+<pre><code><span class="code-comment">/* 上圖的 CSS Grid 容器設定 */</span>
+<span class="code-selector">.grid-container</span> {
+  <span class="code-property">display</span>: <span class="code-value">grid</span>;
+  <span class="code-comment">/* 定義 3 個等寬的直行軌道 (fr = fraction 比例單位) */</span>
+  <span class="code-property">grid-template-columns</span>: <span class="code-value">repeat(3, 1fr)</span>; 
+  <span class="code-property">gap</span>: <span class="code-value">20px</span>;
+}
+
+<span class="code-selector">.header</span> {
+  <span class="code-property">grid-column</span>: <span class="code-value">1 / 3</span>; <span class="code-comment">/* 從第 1 條線跨越到第 3 條線 */</span>
+}</code></pre>
+
+        <h2>第五章：總結與架構 —— Mobile First 開發流</h2>
+        <p>結合斷點、Flexbox 與 Grid，現代的 RWD 開發標準流程必定是「由小螢幕寫到大螢幕」的漸進式增強 (Progressive Enhancement)。這不僅能讓代碼更簡潔，還能大幅優化手機的載入效能與 SEO。</p>
+        
+        <div class="visual-box" style="background:#e0f2fe; border-color:#bae6fd;">
+            <div style="display:flex; justify-content: space-between; align-items: center; padding: 10px;">
+                <div style="text-align:center;">
+                    <div style="font-size:40px; margin-bottom:10px;">📱</div>
+                    <div style="font-weight:bold; color:#0369a1;">Step 1: 手機版 (預設)</div>
+                    <div style="font-size:12px; color:#0284c7; margin-top:5px;">基礎 CSS<br/>(單欄/由上往下堆疊)</div>
+                </div>
+                <div style="font-size:24px; color:#38bdf8;">➔<br/><span style="font-size:12px;">min-width: 768px</span></div>
+                
+                <div style="text-align:center;">
+                    <div style="font-size:40px; margin-bottom:10px;">💻</div>
+                    <div style="font-weight:bold; color:#0369a1;">Step 2: 平板版</div>
+                    <div style="font-size:12px; color:#0284c7; margin-top:5px;">套用 @media<br/>(改為雙欄/運用 Flexbox)</div>
+                </div>
+                <div style="font-size:24px; color:#38bdf8;">➔<br/><span style="font-size:12px;">min-width: 1024px</span></div>
+                
+                <div style="text-align:center;">
+                    <div style="font-size:40px; margin-bottom:10px;">🖥️</div>
+                    <div style="font-weight:bold; color:#0369a1;">Step 3: 電腦版</div>
+                    <div style="font-size:12px; color:#0284c7; margin-top:5px;">套用 @media<br/>(複雜佈局/運用 CSS Grid)</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
